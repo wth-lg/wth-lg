@@ -23,7 +23,7 @@
 <!-- stats -->
 <picture>
   <source media="(max-width: 676px), (min-width: 768px) and (max-width: 964px), (min-width: 1012px) and (max-width: 1028px)" srcset="https://raw.githubusercontent.com/wth-lg/wth-lg/main/assets/stats-narrow.svg" />
-  <img src="./assets/stats.svg" width="100%" alt="8,340 contributions from Dec 7 2025 to Dec 11 2026 (UTC). A typical active day has 18 (the median). Active on 239 of the 264 days since Mar 23 2026. A 6-day streak; the longest in the last 12 months is 47. Weekly totals peak at 916 (Oct 4–10); the latest week has 169 (Dec 6–11). Median active day by weekday: Mon 15, Tue 18, Wed 19, Thu 21, Fri 19, Sat 17, Sun 20." />
+  <img src="./assets/stats.svg" width="100%" alt="8,362 contributions from Dec 7 2025 to Dec 12 2026 (UTC). A typical active day has 18 (the median). Active on 240 of the 265 days since Mar 23 2026. A 7-day streak; the longest in the last 12 months is 47. Weekly totals peak at 916 (Oct 4–10); the latest week has 191 (Dec 6–12). Median active day by weekday: Mon 15, Tue 18, Wed 19, Thu 21, Fri 21, Sat 17, Sun 20." />
 </picture>
 <!-- /stats -->
 <picture>
