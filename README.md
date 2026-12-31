@@ -4,7 +4,7 @@
      Where the README column is under about 600 px, each image but the 3D calendar has a -narrow source (400 wide; the
      pills at their own size), so its type stays readable on a phone; NARROW_MEDIA in scripts/daily.py says where. -->
 
-<a href="https://wentao.gg"><picture><source media="(max-width: 676px), (min-width: 768px) and (max-width: 964px), (min-width: 1012px) and (max-width: 1028px)" srcset="https://raw.githubusercontent.com/wth-lg/wth-lg/main/assets/banner-narrow.svg" /><img src="./assets/banner.svg" width="100%" alt="Wentao He: Engineering Lead, Multimodal at Mercor. Engineer, developer, photographer, powerlifter." /></picture></a>
+<a href="https://wentao.gg"><picture><source media="(max-width: 676px), (min-width: 768px) and (max-width: 964px), (min-width: 1012px) and (max-width: 1028px)" srcset="https://raw.githubusercontent.com/wth-lg/wth-lg/main/assets/banner-narrow.svg" /><img src="./assets/banner.svg" width="100%" alt="Wentao He: Technical Lead, Agentic Infra &amp; Model Training at micro1. Engineer, developer, photographer, powerlifter." /></picture></a>
 
 <p align="center">
   <a href="https://wentao.gg"><picture><source media="(max-width: 676px), (min-width: 768px) and (max-width: 964px), (min-width: 1012px) and (max-width: 1028px)" srcset="https://raw.githubusercontent.com/wth-lg/wth-lg/main/assets/link-site-narrow.svg" /><img src="./assets/link-site.svg" alt="wentao.gg" /></picture></a>

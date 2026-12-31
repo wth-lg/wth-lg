@@ -517,7 +517,7 @@ def footer(w=W):
 # ---------------------------------------------------------------------------------------------------- the banner
 # (card, the terminal window in it, the text's left inset), each row as (size, baseline), the cursor's (top, height) on each
 # row, the ink gradient's reach and the glow. The narrow card's window fills it, so the type is about 0.75x on a phone;
-# its role line wraps after a " · " onto role2's baseline where it would pass the window.
+# its role line wraps after a comma or middle dot onto role2's baseline where it would pass the window.
 WIDE = dict(card=(1200, 320), win=(170, 44, 860, 236), inset=34, title=13, prompt=(22, 122), name=(78, 204), role=(19, 250),
             nudge=3, cur=((104, 23.3), (144, 72), (234.4, 20.1)), ink=430, glow=7)
 SLIM = dict(card=(NARROW, 288), win=(8, 36, NARROW - 16, 216), inset=16, title=12, prompt=(16, 104), name=(60, 170),
@@ -547,16 +547,18 @@ def banner(seed=17, lay=WIDE):
     p_pre, xp0, wp = row("jb400", "// ", LX, ry, rs)
     base_y = {3: ry, 4: lay.get("role2")}
 
-    def role(text):  # [(char, glyph, x, row)]: row 3, and past the window's inner edge the rest after a " · " on row 4
+    def role(text):  # [(char, glyph, x, row)]: wrap at the last separator that fits on row 3
         right = WX + WW - lay["inset"] - adv(rs)  # room for the cursor
         fits = lambda s: xp0 + wp + shape("jb400", s, rs)[1] <= right
-        cut = max((i for i in range(len(text)) if text.startswith(" · ", i) and fits(text[:i + 2])), default=None)
+        cut = max((i for i, ch in enumerate(text) if ch == " " and text[i - 1] in ",·" and fits(text[:i])), default=None)
         if fits(text) or cut is None or not base_y[4]:
             return [(ch, g, x, 3) for ch, g, x in row("jb400", text, xp0 + wp, ry, rs)[0]]
-        return ([(ch, g, x, 3) for ch, g, x in row("jb400", text[:cut + 2], xp0 + wp, ry, rs)[0]]
-                + [(ch, g, x, 4) for ch, g, x in row("jb400", text[cut + 3:], xp0 + wp, base_y[4], rs)[0]])
-    p_a = role("Engineering Lead, Multimodal @ Mercor")
-    p_b = role("engineer · developer · photographer · powerlifter")
+        return ([(ch, g, x, 3) for ch, g, x in row("jb400", text[:cut], xp0 + wp, ry, rs)[0]]
+                + [(ch, g, x, 4) for ch, g, x in row("jb400", text[cut + 1:], xp0 + wp, base_y[4], rs)[0]])
+    job = "Technical Lead, Agentic Infra & Model Training @ micro1"
+    interests = "engineer · developer · photographer · powerlifter"
+    p_a = role(job)
+    p_b = role(interests)
     p_title, _, _ = row("jb400", "wentao@sf: ~ — zsh", WX + WW / 2, WY + 22, ts, anchor="middle")
 
     def times(glyphs, t0, lo, hi, space=None):
@@ -679,8 +681,8 @@ def banner(seed=17, lay=WIDE):
 {static}
 {g_cmd}<g filter="url(#glow)">{g_name}</g>{g_pre}{g_role}{cursor_el}
 </g>"""
-    return svg(BW, BH, "Wentao He", "A terminal types whoami, then Wentao He, then // Engineering Lead, Multimodal @ Mercor, "
-               "which it deletes and retypes as // engineer · developer · photographer · powerlifter, and back; JetBrains "
+    return svg(BW, BH, "Wentao He", f"A terminal types whoami, then Wentao He, then // {job}, "
+               f"which it deletes and retypes as // {interests}, and back; JetBrains "
                "Mono, a blinking cursor, falling code symbols behind.", body, style, dark_card=True)
 
 
